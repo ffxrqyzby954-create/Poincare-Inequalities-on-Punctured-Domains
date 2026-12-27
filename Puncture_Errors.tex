@@ -1,0 +1,231 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\author{Zhouding Liu}
+\address{Independent Researcher}
+\date{December 28, 2026}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\dd}{\,d}
+\newcommand{\C}{\mathbb C}
+\newcommand{\GG}{\Gamma}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\Om}{\Omega}
+\newcommand{\X}{X_q}
+\newcommand{\da}{D_A}
+\title[Sharp errors in punctured domains]{Sharp errors in Poincar\'e inequalities on punctured domains}
+\subjclass[2020]{Primary 46E35. Secondary 35P15, 35J10, 26D10}
+\keywords{Poincar\'e inequality, magnetic gradient, Sobolev embedding, Lorentz space, spectral gap, punctured domain}
+\hypersetup{pdftitle={Sharp errors in Poincare inequalities on punctured domains},pdfauthor={Zhouding Liu}}
+\begin{document}
+\begin{abstract}
+We determine the optimal rearrangement-invariant error in the punctured Poincar\'e inequality of Lieb, Seiringer and Yngvason. The two outstanding volume exponents are $1-1/p$ below the first Sobolev exponent and $1/n-1/p$ for the uniform norm. The one-dimensional quadratic conjecture fails, and we compute the exact error coefficient at the correct power. In the Hilbert case we characterize when the full spectral gap survives with no loss, by a dual integrability condition on the first two eigenspaces.
+\end{abstract}
+\maketitle
+
+\section{The missing volume powers}
+Let $\Om\subset\R^n$ be bounded, open, connected and satisfy the uniform interior cone condition of \cite{LSY}. Write $\da=\nabla+iA$ for a bounded measurable real vector potential $A$. Use complex functions and Euclidean lengths. Put $n'=n/(n-1)$, with $1'=\infty$. Throughout,
+\[
+     1\le q\le\infty,\qquad
+     p>\max\{1,nq/(n+q)\},\qquad p\le\infty ,
+\]
+where $nq/(n+q)=n$ for $q=\infty$. In $W^{1,p}(\Om)$ let $E_A$ be the infimum of $\|\da f\|_p/\|f\|_q$ and $\cM$ the cone of minimizers together with zero. For $0<\delta\le1$ let $K_\delta$ be the infimum of the same quotient under
+\begin{equation}\label{separation}
+       \dist_{L^q}(f,\cM)\ge\delta\|f\|_q .
+\end{equation}
+We consider nonzero functions when taking quotients, and assume this class is nonempty. By \cite[Theorem~2]{LSY}, $K_\delta=E_A+1/S_\delta^{p,q}>E_A$ in their notation.
+
+For decreasing rearrangement $w^*$ on $(0,|\Om|)$ use the functional
+\[
+ \|w\|_{a,b}=\left(\int_0^{|\Om|} (t^{1/a}w^*(t))^b\,\frac{dt}t\right)^{1/b}.
+\]
+For vector fields rearrange the length. Define
+\begin{equation}\label{optimal}
+  \X=
+  \begin{cases}
+   L^1,& q<\infty,\ q\le n',\\
+   L^{r,q},\quad 1/r=1/n+1/q,& n'<q<\infty,\\
+   L^{n,1},& q=\infty .
+  \end{cases}
+\end{equation}
+
+\begin{theorem}\label{main}
+For every $K<K_\delta$ there is $C$ independent of the decomposition $\da f=Y+Z$ such that, under \eqref{separation},
+\begin{equation}\label{split}
+                  K\|f\|_q\le \|Y\|_p+C\|Z\|_{\X}.
+\end{equation}
+In particular if $\GG\subset\Om$ is measurable and $\Lambda=\Om\setminus\GG$, then
+\begin{equation}\label{volume}
+ K\|f\|_q\le\|\da f\|_{L^p(\Lambda)}
+       +C'|\GG|^{\min(1,1/n+1/q)-1/p}\|\da f\|_{L^p(\GG)}.
+\end{equation}
+No larger volume power works in general, even for $A=0$ and $\delta=1$. Every rearrangement-invariant Banach function norm that can replace the error norm in \eqref{split} on the unit cube, even just for the puncture decomposition, $A=0$, $\delta=1$ and some $K>0$, dominates the functional in \eqref{optimal}.
+\end{theorem}
+
+The choices $K=E_A+(S_\delta^{p,q}+\eps)^{-1}$ recover the leading term in \cite[(7), (8)]{LSY}. Their Corollary~1 already gives \eqref{volume} for finite $q$. They asked for sharpness when $q<n'$ and for the optimal power when $q=\infty$ \cite[\S5]{LSY}. The endpoint $L^{n,1}$ and the necessity of a transition layer for low $q$ give the two answers. Section~\ref{sec:exact} treats the error constant in (7), including the assertion in \cite[Remark~3 after Corollary~1]{LSY} that it must diverge as $\eps\downarrow0$. Section~\ref{sec:interval} treats the separate conjecture following (39).
+
+\section{Compactness and optimality}
+\begin{lemma}\label{compact}
+Suppose $f_j\in W^{1,p}(\Om)$ are bounded in $L^q$, with $\da f_j=Y_j+Z_j$, $\sup_j\|Y_j\|_p<\infty$ and $\|Z_j\|_{\X}\to0$. There is a subsequence converging in $L^q$ to $f\in W^{1,p}(\Om)$ with $\|\da f\|_p\le\liminf_j\|Y_j\|_p$.
+\end{lemma}
+\begin{proof}
+Pass first to a subsequence attaining the lower limit. Since $\X$ embeds into $L^1$, we have boundedness in $W^{1,1}$. The cone Sobolev and compactness theorems \cite{Adams} give convergence in every finite $L^t$, $1\le t<n'$, after extraction. When $q=n'<\infty$ use the Sobolev inequality on $u_j=(|f_j|-M)_+$. The diamagnetic inequality gives
+\[
+ \|u_j\|_{n'}\lesssim
+ |\{|f_j|>M\}|^{1-1/p}\|Y_j\|_p+\|Z_j\|_1+\|u_j\|_1 .
+\]
+The upper limit tends to zero with $M\to\infty$ by the uniform $L^{n'}$ bound. Truncation gives strong convergence at the endpoint.
+
+For $n'<q<\infty$ or $q=\infty$ use a finite list of cones of common aperture and height, at least one of which is admissible at each point. Such a list follows by narrowing the given cones and taking a finite net of directions. Partition $\Om$ measurably according to an admissible cone. For each piece let $T_\rho f(x)$ be the average on the translate by $x$ of the corresponding cone truncated at distance $\rho$, with $\rho$ small. Integration along its rays gives, almost everywhere,
+\begin{equation}\label{cone}
+       |f(x)-T_\rho f(x)|\lesssim
+        \int_{\Om\cap B(x,\rho)}\frac{|\nabla f(y)|}{|x-y|^{n-1}}\,dy .
+\end{equation}
+For Sobolev functions this follows by absolute continuity along lines and Fubini over directions. At fixed $\rho$ the averages of the zero extensions form a relatively compact family in $L^q$. For $q=\infty$ each of the finitely many convolutions is equicontinuous by translation continuity of the averaging kernel in $L^1$, and one restricts to the fixed pieces. For finite $q$ use translation continuity in $L^q$ or smooth kernel approximation.
+
+The integral operator in \eqref{cone} maps $\X$ to $L^q$ uniformly in $\rho$. For finite $q$ this is O'Neil's convolution inequality \cite{ON} with the weak $L^{n'}$ kernel. For $q=\infty$ it follows from the rearrangement inequality, including the bounded kernel when $n=1$. The term with $Y_j$ tends to zero in $L^q$ uniformly as $\rho\to0$, by Young's inequality and the strict condition on $p$ (if $p>q$ first use $L^q$). The term with $Af_j$ is $O(\rho)$ by the kernel's $L^1$ norm. Thus
+$\lim_{\rho\downarrow0}\limsup_j\|f_j-T_\rho f_j\|_q=0$, proving compactness.
+
+Finally take a weak limit of $Y_j$ (weak star at infinity). This limit equals $\da f$ in distributions. Since $f\in W^{1,1}$, the inequality $|\nabla |f||\le|\da f|$ and the ordinary $L^p$ Poincar\'e inequality on truncations of $|f|$ give $f\in L^p$, also at $p=\infty$. Hence $f\in W^{1,p}$ and lower semicontinuity proves the bound.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Failure of \eqref{split} gives a sequence of unit $L^q$ norm with $\|Y_j\|_p\le K$ and $\|Z_j\|_{\X}\to0$. The limit in Lemma~\ref{compact} still satisfies \eqref{separation}, contradicting the definition of $K_\delta$. For $Z=\ind_{\GG}\da f$ use $Z^*(t)\le t^{-1/p}\|Z\|_p$ up to $|\GG|$ and zero thereafter, obtaining \eqref{volume}.
+
+Take the cube with $A=0$. Functions whose laws under Lebesgue measure are symmetric about zero have zero as a best constant in every $L^q$, by convexity. When $q\le n'$ put a linear transition from $-1$ to $1$ across a centered slab of thickness $a$, extending constantly on the two sides. The gradient norm on the slab is $2a^{1/p-1}$ and the $L^q$ norm stays bounded below. For $q>n'$ take two opposite copies of a smooth bump in disjoint balls of radius $a$. The quotient of gradient norm by function norm is comparable to $a^{n/p-1-n/q}$. These examples prove the necessity of the powers, also when $q=\infty$.
+
+For optimality of the error norm, the $L^1$ requirement holds for any Banach function norm on the cube. In the other cases take two fixed disjoint balls of volume $b$ and any bounded decreasing $h\ge0$ on $(0,b)$. In each ball, writing $t$ for the volume at the current radius, use opposite copies of
+\[
+                    U(t)=\int_t^b h(s)s^{1/n-1}\,ds
+\]
+and extend by zero. Gradient lengths are a dimensional constant times $h(t)$ in each ball. For $q=\infty$, $U(0)=\|h\|_{n,1}$. For $n'<q<\infty$, $U(t)\gtrsim t^{1/n}h(2t)$ when $t<b/2$, so $\|U\|_q\gtrsim\|h\|_{r,q}$. Apply the assumed inequality with the union of the balls as $\GG$. The norm of two copies is at most twice that of one. This proves domination on $(0,b)$, and the remainder of the rearrangement is bounded by $b^{-1}$ times its $L^1$ norm. Truncation completes the proof.
+\end{proof}
+
+\section{When the full spectral gap survives}\label{sec:exact}
+Let $p=q=2$, $X=X_2$, and let $H=\da^*\da$ be the magnetic Neumann operator. Denote the first three \emph{distinct} eigenvalues by $\lambda_0<\lambda_1<\lambda_2$ and the first two spectral projections by $P_0,P_1$. Set
+\[
+ \cQ(f)^2=\lambda_0\|P_0f\|_2^2+\lambda_1\|(I-P_0)f\|_2^2 .
+\]
+By the spectral theorem $K_\delta=\sqrt{\lambda_0+(\lambda_1-\lambda_0)\delta^2}$, attained by combining two normalized eigenfunctions in the indicated proportions. The associate space $X'$ is defined by boundedness of the integral pairing with $X$.
+
+\begin{theorem}\label{exact}
+The estimate
+\begin{equation}\label{lossless}
+           \cQ(f)\le\|Y\|_2+C\|Z\|_X,\qquad \da f=Y+Z ,
+\end{equation}
+holds for all $f\in H^1(\Om)$ and all decompositions if and only if $\da\phi\in X'$ for all $\phi\in\operatorname{ran}(P_0+P_1)$. In particular when these gradients are bounded, \eqref{split} holds at $K=K_\delta$, simultaneously for all $\delta$.
+\end{theorem}
+
+
+\begin{proof}
+For necessity take $f=\phi$ an eigenfunction in either eigenspace, so that $\cQ(\phi)=\|\da\phi\|_2$. Set $Z=tW$ for a bounded vector field and differentiate from the right at zero, also varying the phase of $W$. This yields the required bounded pairing, with the zero gradient automatic. Bounded fields suffice by truncation.
+
+Write $P=P_0+P_1$, $P_>=I-P$. We first claim
+\begin{equation}\label{high}
+       \sqrt{\lambda_1}\,\|P_> f\|_2\le\|Y\|_2+C_1\|Z\|_X .
+\end{equation}
+If it failed we could take $\|P_>f_j\|_2=1$, $\|Y_j\|_2\le\sqrt{\lambda_1}$ and $\|Z_j\|_X\to0$. Remove the kernel of $H$ from $f_j$. Then $\|f_j\|_2$ stays bounded, since otherwise division by this norm and Lemma~\ref{compact} give a unit vector in the kernel orthogonal to it. Now the lemma gives a limit with $\|P_>f\|_2=1$ and $\|\da f\|_2^2\le\lambda_1$, contrary to $\lambda_2>\lambda_1$.
+
+Let $\Pi$ project orthogonally onto $\da\operatorname{ran}P$ in the space of vector fields. Choose $u\in\operatorname{ran}P$ with $\da u=\Pi Y$. Apply \eqref{high} to $f-u$ to replace $\|Y\|_2$ there by $\|(I-\Pi)Y\|_2$. Meanwhile $\da Pf=\Pi(Y+Z)$ by form orthogonality, and $\|\Pi Z\|_2\le C_2\|Z\|_X$ by the associate-space assumption. Combine the two bounds by the triangle inequality in $\R^2$ to get \eqref{lossless} with $C=(C_1^2+C_2^2)^{1/2}$.
+\end{proof}
+
+\begin{example}[An explicit constant on the square]\label{sq}
+On $(0,1)^2$ with $A=0$,
+\[
+           \pi\|f-\bar f\|_2\le\|Y\|_2+2048\|Z\|_1,\qquad
+                                 \nabla f=Y+Z .
+\]
+In particular the constant in (7) of \cite{LSY} need not diverge at zero loss. Here is a direct bound, with no attempt to optimize the number.
+
+Reflect evenly to the torus of side two, reflecting derivative components with the appropriate signs, and use unnormalized measure. Let $P_>$ now select frequencies of length at least $\sqrt2$ in the basis $e^{i\pi k\cdot x}$. Let $T$ be averaging over a centered square of side $a=1/1024$. On any square $Q$,
+\[
+              \|u-u_Q\|_{L^2(Q)}\le 3\|\nabla u\|_{L^1(Q)} .
+\]
+Indeed on the unit square, bound $|v|$ along each of the two coordinate lines by the line integrals of $|v|+|\partial_j v|$, multiply and integrate. This gives $\|v\|_2\le\|v\|_1+\|\nabla v\|_1$. Apply it to $v=u-u_Q$, using $\|v\|_1\le\sqrt2\|\nabla u\|_1$ by coordinate paths, and rescale.
+
+Tile by squares of side $a$. On each, subtract the average over the concentric triple square from both $u$ and $Tu$ and apply Jensen. The local error is at most six times the integral of $|\nabla u|$ over the triple square. By overlap nine this yields
+\[
+ \|u-Tu\|_2\le54a\|Y\|_2+54\|Z\|_1,\qquad
+ \|P_> Tu\|_2\le\frac{\|Y\|_2+a^{-1}\|Z\|_1}{\sqrt2\pi},
+\]
+where the latter is Parseval and Young's inequality. Their sum gives \eqref{high} on this torus with $C_1=900$, since $54a+1/(\sqrt2\pi)<1/\pi$. The projection onto gradients of first harmonics has $L^1$ to $L^2$ norm at most two by the four normalized exponentials. The preceding orthogonal argument and reflection back to the square give $2\sqrt{900^2+4}<2048$.
+\end{example}
+
+\section{The sharp quadratic error on an interval}\label{sec:interval}
+Take $\Om=(0,1)$, $A=0$, $g=1$ in (39) of \cite{LSY}. Put $S=1/\pi^2$. For a central interval $\GG$ of length $a$ use the transition from $-1$ to $1$ in the proof of Theorem~\ref{main}. Its squared $L^2$ norm tends to one, the mean vanishes, and $a^2\int_{\GG}|f'|^2=4a$. This disproves the proposed exponent two in Remark~1 after Corollary~3. At exponent one the exact coefficient can be computed.
+
+\begin{theorem}\label{one}
+For $\eps>0$ the least $C$ such that for every measurable $\GG\subset (0,1)$ and every $f\in H^1(0,1)$,
+\[
+ \int_{\GG^c}|f'|^2+C|\GG|\int_{\GG}|f'|^2
+                       \ge\frac{\|f-\bar f\|_2^2}{S+\eps},
+\]
+is
+\[
+     C=\frac{\kappa}{2}\tan\left(\frac{\kappa}{2}\right)
+          \sim \frac{2}{\pi^2\eps}\quad(\eps\downarrow0),
+           \qquad \kappa=(S+\eps)^{-1/2}.
+\]
+In the unsquared estimate $\pi\|f-\bar f\|_2\le\|Y\|_2+C\|Z\|_1$ with $f'=Y+Z$, the best $C$ is $\pi/2$.
+\end{theorem}
+
+\begin{proof}
+For $F\in H^1_0(0,1)$ pair $f$ against $F'$ and integrate by parts. All mean-zero tests arise this way and $f'$ ranges over $L^2$. Weighted Hilbert space duality therefore says for $a=|\GG|>0$ that
+\[
+  \int_{\GG^c}|F|^2+(Ca)^{-1}\int_{\GG}|F|^2
+                         \le(S+\eps)\|F'\|_2^2 .
+\]
+The least constant over all $\GG$ is consequently
+\[
+  \sup_{F\ne0}\frac{\|F\|_\infty^2}{(S+\eps)\|F'\|_2^2-\|F\|_2^2}.
+\]
+The upper bound uses the average on $\GG$, and equality in the supremum follows by shrinking intervals about a maximum point. The diagonal Green function for $-(S+\eps)d^2/dx^2-1$ with Dirichlet endpoints is
+\[
+                 \frac{\kappa\sin(\kappa x)\sin(\kappa(1-x))}{\sin\kappa}.
+\]
+It is the squared norm of evaluation for the displayed energy, by integration by parts at its derivative jump. The maximum occurs at $1/2$, yielding the formula.
+
+Finally the mean-zero primitive of $Z$ is the integral of $Z(t)$ against $\ind_{\{x>t\}}-(1-t)$, whose $L^2(dx)$ norm is $\sqrt{t(1-t)}\le1/2$. Combine this with the sharp Poincar\'e inequality for the primitive of $Y$. Approximation to a unit mass at $1/2$ gives equality in the operator norm for $Z$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Adams} R.~A. Adams and J.~J.~F. Fournier,
+\emph{Sobolev Spaces}, 2nd ed., Academic Press, 2003.
+\bibitem{LSY} E.~H. Lieb, R. Seiringer and J. Yngvason,
+\href{https://annals.math.princeton.edu/2003/158-3/p09}{Poincar\'e inequalities in punctured domains},
+Ann. of Math. (2) \textbf{158} (2003), 1067--1080.
+\bibitem{ON} R. O'Neil, Convolution operators and $L(p,q)$ spaces,
+Duke Math. J. \textbf{30} (1963), 129--142.
+\end{thebibliography}
+\end{document}
